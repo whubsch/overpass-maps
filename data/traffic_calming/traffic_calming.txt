@@ -1,5 +1,20 @@
-[out:json][timeout:800];
-rel(162069);map_to_area->.dc;(
-node[traffic_calming](area.dc);
-);
-out center;
+PREFIX osm:    <https://www.openstreetmap.org/>
+PREFIX osmrel: <https://www.openstreetmap.org/relation/>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+PREFIX geo:    <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:   <http://www.opengis.net/def/function/geosparql/>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?node
+       (STRAFTER(STR(?node), "https://www.openstreetmap.org/node/") AS ?id)
+       ?traffic_calming
+       ?geometry
+WHERE {
+  # node[traffic_calming] inside rel(162069) (DC)
+  osmrel:162069 geo:hasGeometry/geo:asWKT ?area_geometry .
+  ?node rdf:type osm:node ;
+        osmkey:traffic_calming ?traffic_calming ;
+        geo:hasGeometry/geo:asWKT ?geometry .
+  FILTER geof:sfContains(?area_geometry, ?geometry)
+}
+ORDER BY ?node

@@ -1,3 +1,5 @@
+options:
+  bounds: [-133.066406, 16.804541, -58.886719, 52.160455]
 type: qlever
 title: Admin_level 7 in the US
 description: The mythical being of US administrative geography. Do you live in a admin_level=7 boundary?

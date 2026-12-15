@@ -199,14 +199,15 @@ PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
 PREFIX osmrel: <https://www.openstreetmap.org/relation/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX osm: <https://www.openstreetmap.org/>
-PREFIX ogc: <http://www.opengis.net/rdf#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 SELECT ?region ?name ?geometry WHERE {
-  osmrel:162069 ogc:sfContains ?region .
+  osmrel:162069 geo:hasGeometry/geo:asWKT ?area_geometry .
   ?region osmkey:boundary "administrative" .
   ?region osmkey:admin_level "9"^^xsd:int .
   ?region rdf:type osm:relation .
   ?region osmkey:name ?name .
   ?region geo:hasGeometry/geo:asWKT ?geometry .
+  FILTER geof:sfContains(?area_geometry, ?geometry)
 }
